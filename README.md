@@ -1,2 +1,43 @@
+# fill in everything in [square brackets]:
 # Recommendation_System
-Crating a basic recommendation system
+Creating a basic recommendation system
+
+# Predicting Movie Ratings with Low-Rank Matrices
+
+![Test error of every model we built](figures/hero.png)
+
+**[Your main finding, with numbers. Example: Our best model predicts hidden ratings to within 0.93 stars (RMSE), 3% better than the best simple average, and without being told any genres it discovered a "sci-fi vs. musicals" taste factor.]**
+
+## The question
+Can you predict what someone will like from what everyone else likes? [One or two sentences of your own.]
+
+## The idea
+Put the ratings in a matrix: one row per user, one column per movie. 94% of it is empty. If tastes depend on a few hidden factors, the full matrix should be close to low rank. We predict the baseline (average + user effect + movie effect), then let the SVD fill in the personal part with its best rank-k approximation. We hid 10% of the ratings as a test set and never used them to build any model.
+
+## Results
+1. **[Low rank beats averages, but only with the baseline subtracted.]** [One sentence with numbers.] ![Test error against k](figures/rmse_vs_k.png)
+2. **[What it learned.]** [Your Milestone 4 finding.]
+
+## Limitations
+- [Example: with only 10 ratings, a new user mostly gets the same crowd favorites as everyone else.]
+
+## How to run it
+Open any notebook in `notebooks/`, click "Open in Colab", then Runtime -> Run all. Each notebook downloads the data itself. Our functions are in `src/evaluate.py` and `src/models.py`.
+
+## Data and references
+- MovieLens 100K, GroupLens Research
+(https://grouplens.org/datasets/movielens/100k/). Not included
+here, as required by its license.
+- F. M. Harper and J. A. Konstan (2015), The MovieLens Datasets:
+History and Context, ACM TiiS 5(4).
+- C. Eckart and G. Young (1936), The approximation of one matrix
+by another of lower rank, Psychometrika 1, 211-218.
+
+## Use of AI tools
+[Honest and specific: which tools, for what.]
+
+## About
+Conor Roach, Adam Lee, Kristen Mack, Danielle Cook, Erin Kelly, MATH 344L, University of South Carolina, Fall 2026.
+
+
+
