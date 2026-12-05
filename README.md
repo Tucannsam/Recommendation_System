@@ -16,10 +16,10 @@ Put the ratings in a matrix: one row per user, one column per movie. 94% of it i
 
 ## Results
 1. **[Low rank beats averages, but only with the baseline subtracted.]** [One sentence with numbers.] ![Test error against k](figures/rmse_vs_k.png)
-2. **[What it learned.]** [Your Milestone 4 finding.]
+2. What it learned: A small number of factors (around 10 to 15) works best. Past that, the error goes back up.
 
 ## Limitations
-- [Example: with only 10 ratings, a new user mostly gets the same crowd favorites as everyone else.]
+With only 10 ratings, a new user mostly gets the same crowd favorites as everyone else.
 
 ## How to run it
 Open any notebook in `notebooks/`, click "Open in Colab", then Runtime -> Run all. Each notebook downloads the data itself. Our functions are in `src/evaluate.py` and `src/models.py`.
