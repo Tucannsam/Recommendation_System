@@ -5,38 +5,54 @@ Creating a basic recommendation system
 
 ![Test error of every model we built](figures/hero.png)
 
-Our best model, iterative SVD with just 2 factors, predicts hidden ratings to within 0.93 stars (RMSE). That is 10% better than the best simple average (movie average, 1.028) and 3% better than a model with user and movie effects (0.955). Adding more factors didn't help: k = 10 was slightly worse (0.932).
+**Our best model, iterative SVD with 2 factors, had a test RMSE of about 0.93 stars. This was about 10% lower than the movie-average baseline (1.028) and about 3% lower than the user + movie baseline (0.955).**
 
 ## The question
-Can you predict what someone will like from what everyone else likes? [One or two sentences of your own.]
+
+Can we predict how someone will rate a movie using the ratings other people have already given? We wanted to see whether a few patterns in people's ratings could give better predictions than just using averages.
 
 ## The idea
-Put the ratings in a matrix: one row per user, one column per movie. 94% of it is empty. If tastes depend on a few hidden factors, the full matrix should be close to low rank. We predict the baseline (average + user effect + movie effect), then let the SVD fill in the personal part with its best rank-k approximation. We hid 10% of the ratings as a test set and never used them to build any model.
+
+We put the ratings in a matrix with one row per user and one column per movie. About 94% of the entries are missing.
+
+The idea is that people's preferences may depend on a small number of hidden factors, so a low-rank matrix could capture some of those patterns. We first account for the overall average and user and movie effects. Then we use a low-rank approximation of the remaining differences to make predictions.
+
+We held out about 10% of the observed ratings as a test set and kept those ratings out of model fitting.
 
 ## Results
-1. **[Low rank beats averages, but only with the baseline subtracted.]** [One sentence with numbers.] ![Test error against k](figures/rmse_vs_k.png)
-2. What it learned: A small number of factors (around 10 to 15) works best. Past that, the error goes back up.
+
+1. **Iterative SVD improved on the averages.** With 2 factors, it reached a test RMSE of about 0.930, compared with 1.028 for movie averages and 0.955 for user + movie effects. Adding more factors did not automatically improve the predictions.
+
+   ![Test error against the number of factors](figures/rmse_vs_k.png)
+
+2. **A few ratings were not enough for strong personalization.** In our new-user test with only 10 ratings, the recommendations still included many of the same crowd favorites. This showed a limitation of the model even when its overall prediction error improved.
 
 ## Limitations
-With only 10 ratings, a new user mostly gets the same crowd favorites as everyone else.
+
+- A new user with only a few ratings may get recommendations that mostly reflect what is popular.
+- Lower overall RMSE does not mean every individual prediction will be accurate.
+- Our results come from MovieLens 100K, so they may not carry over to other datasets.
 
 ## How to run it
-Open any notebook in `notebooks/`, click "Open in Colab", then Runtime -> Run all. Each notebook downloads the data itself. Our functions are in `src/evaluate.py` and `src/models.py`.
+
+1. Open this repository's `notebooks/` folder.
+2. Open a notebook and click its **Open in Colab** button.
+3. Choose **Runtime → Run all**. If Colab shows a warning, choose **Run anyway**.
+
+The notebooks are numbered in project order. Each notebook downloads the data it needs. Shared functions are in `src/evaluate.py` and `src/models.py`.
 
 ## Data and references
-- MovieLens 100K, GroupLens Research
-(https://grouplens.org/datasets/movielens/100k/). Not included
-here, as required by its license.
-- F. M. Harper and J. A. Konstan (2015), The MovieLens Datasets:
-History and Context, ACM TiiS 5(4).
-- C. Eckart and G. Young (1936), The approximation of one matrix
-by another of lower rank, Psychometrika 1, 211-218.
+
+- MovieLens 100K, GroupLens Research: https://grouplens.org/datasets/movielens/100k/. The dataset is downloaded by the notebooks and is not included in this repository.
+- F. M. Harper and J. A. Konstan (2015), *The MovieLens Datasets: History and Context*, ACM Transactions on Interactive Intelligent Systems, 5(4).
+- C. Eckart and G. Young (1936), *The approximation of one matrix by another of lower rank*, Psychometrika, 1, 211–218.
 
 ## Use of AI tools
-For this project, claude was used to help explain code and was used to fix errors
+
+We used Claude to help explain code and troubleshoot errors. We also used ChatGPT to help revise the README.
 
 ## About
-Conor Roach, Adam Lee, Kristen Mack, Danielle Cook, Erin Kelly, MATH 344L, University of South Carolina, Fall 2026.
 
+Conor Roach, Adam Lee, Kristen Mack, Danielle Cook, and Erin Kelly.
 
-
+MATH 344L, University of South Carolina, Fall 2026.
