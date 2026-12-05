@@ -1,11 +1,10 @@
 # Recommendation_System
-Creating a basic recommendation system
 
 # Predicting Movie Ratings with Low-Rank Matrices
 
 ![Test error of every model we built](figures/hero.png)
 
-**Our best model, iterative SVD with 2 factors, had a test RMSE of about 0.93 stars. This was about 10% lower than the movie-average baseline (1.028) and about 3% lower than the user + movie baseline (0.955).**
+**Our best model, iterative SVD with 2 factors, had a test RMSE of 0.927 stars—about 10% lower than movie averages (1.028) and 3% lower than user + movie effects (0.955).**
 
 ## The question
 
@@ -21,7 +20,7 @@ We held out about 10% of the observed ratings as a test set and kept those ratin
 
 ## Results
 
-1. **Iterative SVD improved on the averages.** With 2 factors, it reached a test RMSE of about 0.930, compared with 1.028 for movie averages and 0.955 for user + movie effects. Adding more factors did not automatically improve the predictions.
+1. **Iterative SVD improved on the averages.** With 2 factors, it reached a test RMSE of about 0.927, compared with 1.028 for movie averages and 0.955 for user + movie effects. Adding more factors did not automatically improve the predictions.
 
    ![Test error against the number of factors](figures/rmse_vs_k.png)
 
