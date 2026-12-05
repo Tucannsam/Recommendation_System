@@ -6,7 +6,7 @@ Creating a basic recommendation system
 
 ![Test error of every model we built](figures/hero.png)
 
-**[Your main finding, with numbers. Example: Our best model predicts hidden ratings to within 0.93 stars (RMSE), 3% better than the best simple average, and without being told any genres it discovered a "sci-fi vs. musicals" taste factor.]**
+Our best model, iterative SVD with just 2 factors, predicts hidden ratings to within 0.93 stars (RMSE). That is 10% better than the best simple average (movie average, 1.028) and 3% better than a model with user and movie effects (0.955). Adding more factors didn't help: k = 10 was slightly worse (0.932).
 
 ## The question
 Can you predict what someone will like from what everyone else likes? [One or two sentences of your own.]
