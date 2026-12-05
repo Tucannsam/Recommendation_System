@@ -4,7 +4,7 @@
 
 ![Test error of every model we built](figures/hero.png)
 
-**Our best model, iterative SVD with 2 factors, had a test RMSE of 0.927 stars—about 10% lower than movie averages (1.028) and 3% lower than user + movie effects (0.955).**
+**Our  model, iterative SVD with 2 factors, had a test RMSE of 0.927 stars—about 10% lower than movie averages (1.028) and 3% lower than user + movie effects (0.955).**
 
 ## The question
 
