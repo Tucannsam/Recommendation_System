@@ -1,4 +1,3 @@
-# fill in everything in [square brackets]:
 # Recommendation_System
 Creating a basic recommendation system
 
