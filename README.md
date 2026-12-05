@@ -34,7 +34,7 @@ History and Context, ACM TiiS 5(4).
 by another of lower rank, Psychometrika 1, 211-218.
 
 ## Use of AI tools
-[Honest and specific: which tools, for what.]
+For this project, claude was used to help explain code and was used to fix errors
 
 ## About
 Conor Roach, Adam Lee, Kristen Mack, Danielle Cook, Erin Kelly, MATH 344L, University of South Carolina, Fall 2026.
